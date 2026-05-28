@@ -1,162 +1,544 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ShopEasy</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AniVerse - Anime Streaming</title>
 
-    <style>
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-            font-family:Arial, sans-serif;
-        }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-        body{
-            background:#f5f5f5;
-        }
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-        header{
-            background:#232f3e;
-            color:white;
-            padding:15px 40px;
-            display:flex;
-            justify-content:space-between;
-            align-items:center;
-        }
+  <style>
 
-        .logo{
-            font-size:28px;
-            font-weight:bold;
-        }
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
 
-        nav a{
-            color:white;
-            text-decoration:none;
-            margin-left:20px;
-        }
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#050816;
+      color:white;
+      overflow-x:hidden;
+    }
 
-        .hero{
-            text-align:center;
-            padding:60px 20px;
-            background:linear-gradient(to right,#4facfe,#00f2fe);
-            color:white;
-        }
+    body::-webkit-scrollbar{
+      width:10px;
+    }
 
-        .hero h1{
-            font-size:40px;
-            margin-bottom:10px;
-        }
+    body::-webkit-scrollbar-thumb{
+      background:#7c3aed;
+      border-radius:10px;
+    }
 
-        .products{
-            display:grid;
-            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-            gap:20px;
-            padding:40px;
-        }
+    /* BACKGROUND GLOW */
 
-        .card{
-            background:white;
-            border-radius:10px;
-            overflow:hidden;
-            box-shadow:0 2px 10px rgba(0,0,0,0.1);
-            text-align:center;
-        }
+    .glow1,
+    .glow2{
+      position:fixed;
+      border-radius:50%;
+      filter:blur(120px);
+      z-index:-1;
+    }
 
-        .card img{
-            width:100%;
-            height:220px;
-            object-fit:cover;
-        }
+    .glow1{
+      width:400px;
+      height:400px;
+      background:#7c3aed;
+      top:-100px;
+      left:-100px;
+    }
 
-        .card h3{
-            margin:15px 0 10px;
-        }
+    .glow2{
+      width:350px;
+      height:350px;
+      background:#06b6d4;
+      bottom:-100px;
+      right:-100px;
+    }
 
-        .price{
-            color:green;
-            font-size:20px;
-            font-weight:bold;
-        }
+    /* NAVBAR */
 
-        .btn{
-            display:inline-block;
-            margin:15px 0 20px;
-            padding:10px 20px;
-            background:#ff9900;
-            color:white;
-            border:none;
-            border-radius:5px;
-            cursor:pointer;
-        }
+    nav{
+      width:100%;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      z-index:999;
+      backdrop-filter:blur(15px);
+      background:rgba(0,0,0,0.2);
+    }
 
-        .btn:hover{
-            background:#e68900;
-        }
+    .logo{
+      font-size:32px;
+      font-family:'Orbitron',sans-serif;
+      color:#8b5cf6;
+      font-weight:700;
+    }
 
-        footer{
-            background:#232f3e;
-            color:white;
-            text-align:center;
-            padding:15px;
-            margin-top:20px;
-        }
-    </style>
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:35px;
+    }
+
+    nav ul li a{
+      color:white;
+      text-decoration:none;
+      transition:0.3s;
+      font-weight:500;
+    }
+
+    nav ul li a:hover{
+      color:#8b5cf6;
+    }
+
+    .nav-btn{
+      padding:12px 24px;
+      background:linear-gradient(to right,#8b5cf6,#06b6d4);
+      border:none;
+      border-radius:30px;
+      color:white;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.4s;
+    }
+
+    .nav-btn:hover{
+      transform:scale(1.08);
+      box-shadow:0 0 20px #8b5cf6;
+    }
+
+    /* HERO SECTION */
+
+    .hero{
+      width:100%;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:120px 8%;
+      gap:60px;
+    }
+
+    .hero-content{
+      flex:1;
+    }
+
+    .hero-content h1{
+      font-size:75px;
+      line-height:1.1;
+      margin-bottom:20px;
+      font-family:'Orbitron',sans-serif;
+    }
+
+    .hero-content h1 span{
+      background:linear-gradient(to right,#8b5cf6,#06b6d4);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero-content p{
+      color:#cbd5e1;
+      font-size:18px;
+      line-height:1.8;
+      margin-bottom:35px;
+      max-width:650px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:20px;
+    }
+
+    .btn-primary{
+      padding:16px 35px;
+      border:none;
+      border-radius:35px;
+      background:linear-gradient(to right,#8b5cf6,#06b6d4);
+      color:white;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.4s;
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-5px);
+      box-shadow:0 0 25px #8b5cf6;
+    }
+
+    .btn-secondary{
+      padding:16px 35px;
+      border:2px solid #8b5cf6;
+      border-radius:35px;
+      background:transparent;
+      color:white;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.4s;
+    }
+
+    .btn-secondary:hover{
+      background:#8b5cf6;
+      transform:translateY(-5px);
+    }
+
+    .hero-image{
+      flex:1;
+      position:relative;
+    }
+
+    .hero-image img{
+      width:100%;
+      border-radius:25px;
+      box-shadow:0 0 50px rgba(139,92,246,0.4);
+      animation:float 4s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0);}
+      50%{transform:translateY(-20px);}
+      100%{transform:translateY(0);}
+    }
+
+    /* SECTION TITLE */
+
+    .section-title{
+      text-align:center;
+      font-size:45px;
+      margin-bottom:60px;
+      font-family:'Orbitron',sans-serif;
+    }
+
+    .section-title span{
+      color:#8b5cf6;
+    }
+
+    /* TRENDING */
+
+    .trending{
+      padding:80px 8%;
+    }
+
+    .anime-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .anime-card{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:20px;
+      overflow:hidden;
+      backdrop-filter:blur(12px);
+      transition:0.5s;
+      cursor:pointer;
+    }
+
+    .anime-card:hover{
+      transform:translateY(-12px) scale(1.03);
+      box-shadow:0 0 30px rgba(139,92,246,0.5);
+    }
+
+    .anime-card img{
+      width:100%;
+      height:350px;
+      object-fit:cover;
+    }
+
+    .anime-info{
+      padding:20px;
+    }
+
+    .anime-info h3{
+      margin-bottom:10px;
+      font-size:22px;
+    }
+
+    .anime-info p{
+      color:#cbd5e1;
+      font-size:14px;
+      line-height:1.6;
+    }
+
+    /* FEATURES */
+
+    .features{
+      padding:80px 8%;
+    }
+
+    .feature-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .feature-box{
+      padding:40px 30px;
+      border-radius:25px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+      text-align:center;
+      transition:0.4s;
+    }
+
+    .feature-box:hover{
+      transform:translateY(-10px);
+      background:rgba(139,92,246,0.1);
+    }
+
+    .feature-box h2{
+      font-size:50px;
+      margin-bottom:20px;
+    }
+
+    .feature-box h3{
+      margin-bottom:15px;
+      font-size:24px;
+    }
+
+    .feature-box p{
+      color:#cbd5e1;
+      line-height:1.7;
+    }
+
+    /* SUBSCRIBE */
+
+    .subscribe{
+      padding:100px 8%;
+      text-align:center;
+    }
+
+    .subscribe-box{
+      background:linear-gradient(135deg,#111827,#1e1b4b);
+      padding:70px 40px;
+      border-radius:30px;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .subscribe-box h1{
+      font-size:55px;
+      margin-bottom:20px;
+      font-family:'Orbitron',sans-serif;
+    }
+
+    .subscribe-box p{
+      color:#cbd5e1;
+      margin-bottom:30px;
+      font-size:18px;
+    }
+
+    .subscribe-box input{
+      width:320px;
+      padding:18px;
+      border:none;
+      border-radius:30px;
+      outline:none;
+      margin-right:15px;
+      font-size:16px;
+    }
+
+    /* FOOTER */
+
+    footer{
+      padding:40px 8%;
+      text-align:center;
+      color:#94a3b8;
+      border-top:1px solid rgba(255,255,255,0.08);
+      margin-top:50px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:1000px){
+
+      .hero{
+        flex-direction:column;
+        text-align:center;
+      }
+
+      .hero-content h1{
+        font-size:55px;
+      }
+
+      .hero-buttons{
+        justify-content:center;
+      }
+
+      nav ul{
+        display:none;
+      }
+
+      .subscribe-box input{
+        width:100%;
+        margin-bottom:20px;
+      }
+
+    }
+
+  </style>
 </head>
+
 <body>
 
-    <header>
-        <div class="logo">ShopEasy</div>
+  <div class="glow1"></div>
+  <div class="glow2"></div>
 
-        <nav>
-            <a href="#">Home</a>
-            <a href="#">Products</a>
-            <a href="#">Cart</a>
-            <a href="#">Contact</a>
-        </nav>
-    </header>
+  <!-- NAVBAR -->
 
-    <section class="hero">
-        <h1>Big Summer Sale</h1>
-        <p>Up to 50% off on electronics, fashion and more!</p>
-    </section>
+  <nav>
+    <div class="logo">AniVerse</div>
 
-    <section class="products">
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Trending</a></li>
+      <li><a href="#">Genres</a></li>
+      <li><a href="#">Movies</a></li>
+      <li><a href="#">Premium</a></li>
+    </ul>
 
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Shoes">
-            <h3>Running Shoes</h3>
-            <p class="price">₹2,999</p>
-            <button class="btn">Add to Cart</button>
+    <button class="nav-btn">Watch Now</button>
+  </nav>
+
+  <!-- HERO SECTION -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+      <h1>Stream Your <span>Favorite Anime</span> Anytime</h1>
+
+      <p>
+        Dive into a universe of action, fantasy, adventure, and emotion.
+        Watch the latest anime episodes in ultra HD with zero ads and unlimited streaming.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="btn-primary">Start Watching</button>
+        <button class="btn-secondary">Explore Anime</button>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=1200&auto=format&fit=crop" alt="">
+    </div>
+
+  </section>
+
+  <!-- TRENDING -->
+
+  <section class="trending">
+
+    <h1 class="section-title">Trending <span>Anime</span></h1>
+
+    <div class="anime-grid">
+
+      <div class="anime-card">
+        <img src="https://images.unsplash.com/photo-1618331835717-801e976710b2?q=80&w=1000&auto=format&fit=crop" alt="">
+        <div class="anime-info">
+          <h3>Shadow Warrior</h3>
+          <p>Action • Fantasy • Adventure</p>
         </div>
+      </div>
 
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Watch">
-            <h3>Smart Watch</h3>
-            <p class="price">₹4,999</p>
-            <button class="btn">Add to Cart</button>
+      <div class="anime-card">
+        <img src="https://images.unsplash.com/photo-1541560052-5e137f229371?q=80&w=1000&auto=format&fit=crop" alt="">
+        <div class="anime-info">
+          <h3>Neon Destiny</h3>
+          <p>Sci-Fi • Thriller • Drama</p>
         </div>
+      </div>
 
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500" alt="Phone">
-            <h3>Smartphone</h3>
-            <p class="price">₹24,999</p>
-            <button class="btn">Add to Cart</button>
+      <div class="anime-card">
+        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1000&auto=format&fit=crop" alt="">
+        <div class="anime-info">
+          <h3>Dragon Flame</h3>
+          <p>Adventure • Shonen • Action</p>
         </div>
+      </div>
 
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Headphones">
-            <h3>Wireless Headphones</h3>
-            <p class="price">₹1,999</p>
-            <button class="btn">Add to Cart</button>
+      <div class="anime-card">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1000&auto=format&fit=crop" alt="">
+        <div class="anime-info">
+          <h3>Cyber Blade</h3>
+          <p>Cyberpunk • Action • Mystery</p>
         </div>
+      </div>
 
-    </section>
+    </div>
 
-    <footer>
-        © 2026 ShopEasy. All Rights Reserved.
-    </footer>
+  </section>
+
+  <!-- FEATURES -->
+
+  <section class="features">
+
+    <h1 class="section-title">Why Choose <span>AniVerse</span></h1>
+
+    <div class="feature-grid">
+
+      <div class="feature-box">
+        <h2>🎬</h2>
+        <h3>Ultra HD Streaming</h3>
+        <p>
+          Enjoy crystal-clear anime episodes with immersive visuals and smooth playback.
+        </p>
+      </div>
+
+      <div class="feature-box">
+        <h2>⚡</h2>
+        <h3>Zero Ads</h3>
+        <p>
+          Watch uninterrupted anime marathons without annoying advertisements.
+        </p>
+      </div>
+
+      <div class="feature-box">
+        <h2>🌎</h2>
+        <h3>Global Access</h3>
+        <p>
+          Stream your favorite anime anywhere in the world on any device.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SUBSCRIBE -->
+
+  <section class="subscribe">
+
+    <div class="subscribe-box">
+
+      <h1>Join The Anime Universe</h1>
+
+      <p>
+        Get early access to new episodes, exclusive anime releases, and premium content.
+      </p>
+
+      <input type="email" placeholder="Enter your email">
+
+      <button class="btn-primary">Get Started</button>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 AniVerse. All Rights Reserved.
+  </footer>
 
 </body>
 </html>
