@@ -1,544 +1,663 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>AniVerse - Anime Streaming</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>KISHORKUMAR V | Portfolio</title>
 
-  <style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-      scroll-behavior:smooth;
-    }
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    body{
-      font-family:'Poppins',sans-serif;
-      background:#050816;
-      color:white;
-      overflow-x:hidden;
-    }
+<style>
 
-    body::-webkit-scrollbar{
-      width:10px;
-    }
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
-    body::-webkit-scrollbar-thumb{
-      background:#7c3aed;
-      border-radius:10px;
-    }
+body{
+    font-family:'Poppins',sans-serif;
+    background:#050816;
+    color:white;
+    overflow-x:hidden;
+}
 
-    /* BACKGROUND GLOW */
+/* BACKGROUND */
 
-    .glow1,
-    .glow2{
-      position:fixed;
-      border-radius:50%;
-      filter:blur(120px);
-      z-index:-1;
-    }
+.bg1,
+.bg2{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(120px);
+    z-index:-1;
+}
 
-    .glow1{
-      width:400px;
-      height:400px;
-      background:#7c3aed;
-      top:-100px;
-      left:-100px;
-    }
+.bg1{
+    width:400px;
+    height:400px;
+    background:#7c3aed;
+    top:-100px;
+    left:-100px;
+}
 
-    .glow2{
-      width:350px;
-      height:350px;
-      background:#06b6d4;
-      bottom:-100px;
-      right:-100px;
-    }
+.bg2{
+    width:400px;
+    height:400px;
+    background:#06b6d4;
+    right:-120px;
+    bottom:-100px;
+}
 
-    /* NAVBAR */
+/* NAVBAR */
 
-    nav{
-      width:100%;
-      padding:20px 8%;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      position:fixed;
-      top:0;
-      z-index:999;
-      backdrop-filter:blur(15px);
-      background:rgba(0,0,0,0.2);
-    }
+nav{
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    top:0;
+    z-index:1000;
+    backdrop-filter:blur(20px);
+    background:rgba(0,0,0,0.2);
+}
 
-    .logo{
-      font-size:32px;
-      font-family:'Orbitron',sans-serif;
-      color:#8b5cf6;
-      font-weight:700;
-    }
+.logo{
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:2px;
+    background:linear-gradient(to right,#8b5cf6,#06b6d4);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+    font-weight:500;
+}
+
+nav ul li a:hover{
+    color:#8b5cf6;
+}
+
+.contact-btn{
+    padding:12px 24px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(to right,#8b5cf6,#06b6d4);
+    color:white;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.4s;
+}
+
+.contact-btn:hover{
+    transform:scale(1.05);
+}
+
+/* PAGE */
+
+.page{
+    min-height:100vh;
+    padding:140px 8%;
+    display:none;
+}
+
+.active{
+    display:block;
+}
+
+/* HERO */
+
+.hero{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    min-height:75vh;
+}
+
+.hero-content{
+    max-width:900px;
+}
+
+.hero-content h3{
+    color:#06b6d4;
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+.hero-content h1{
+    font-size:80px;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero-content h1 span{
+    background:linear-gradient(to right,#8b5cf6,#06b6d4);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-content p{
+    color:#cbd5e1;
+    line-height:1.9;
+    font-size:19px;
+    margin-bottom:40px;
+}
+
+/* BUTTONS */
+
+.hero-buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.primary-btn{
+    padding:16px 34px;
+    border:none;
+    border-radius:35px;
+    background:linear-gradient(to right,#8b5cf6,#06b6d4);
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.primary-btn:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 25px #8b5cf6;
+}
+
+.secondary-btn{
+    padding:16px 34px;
+    border:2px solid #8b5cf6;
+    background:transparent;
+    border-radius:35px;
+    color:white;
+    cursor:pointer;
+    transition:0.4s;
+    font-size:16px;
+    font-weight:600;
+}
+
+.secondary-btn:hover{
+    background:#8b5cf6;
+}
+
+/* TITLES */
+
+.section-title{
+    text-align:center;
+    font-size:55px;
+    margin-bottom:70px;
+}
+
+.section-title span{
+    color:#8b5cf6;
+}
+
+/* CARDS */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:35px;
+}
+
+.card{
+    padding:40px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 30px rgba(139,92,246,0.3);
+}
+
+.card h2{
+    color:#06b6d4;
+    margin-bottom:20px;
+}
+
+.card p{
+    color:#cbd5e1;
+    line-height:1.9;
+}
+
+/* PROJECTS */
+
+.project-card{
+    overflow:hidden;
+}
+
+.project-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:15px;
+    margin-bottom:25px;
+}
+
+.project-btn{
+    margin-top:20px;
+    padding:12px 24px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(to right,#8b5cf6,#06b6d4);
+    color:white;
+    cursor:pointer;
+    font-weight:600;
+}
+
+/* CONTACT */
+
+.contact-box{
+    max-width:700px;
+    margin:auto;
+}
+
+.contact-box form{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.contact-box input,
+.contact-box textarea{
+    padding:18px;
+    border:none;
+    outline:none;
+    border-radius:15px;
+    background:#0f172a;
+    color:white;
+    font-size:16px;
+}
+
+.contact-box textarea{
+    height:180px;
+    resize:none;
+}
+
+.submit-btn{
+    padding:18px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(to right,#8b5cf6,#06b6d4);
+    color:white;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:30px;
+    border-top:1px solid rgba(255,255,255,0.08);
+    color:#94a3b8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
 
     nav ul{
-      display:flex;
-      list-style:none;
-      gap:35px;
-    }
-
-    nav ul li a{
-      color:white;
-      text-decoration:none;
-      transition:0.3s;
-      font-weight:500;
-    }
-
-    nav ul li a:hover{
-      color:#8b5cf6;
-    }
-
-    .nav-btn{
-      padding:12px 24px;
-      background:linear-gradient(to right,#8b5cf6,#06b6d4);
-      border:none;
-      border-radius:30px;
-      color:white;
-      font-weight:600;
-      cursor:pointer;
-      transition:0.4s;
-    }
-
-    .nav-btn:hover{
-      transform:scale(1.08);
-      box-shadow:0 0 20px #8b5cf6;
-    }
-
-    /* HERO SECTION */
-
-    .hero{
-      width:100%;
-      min-height:100vh;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      padding:120px 8%;
-      gap:60px;
-    }
-
-    .hero-content{
-      flex:1;
+        display:none;
     }
 
     .hero-content h1{
-      font-size:75px;
-      line-height:1.1;
-      margin-bottom:20px;
-      font-family:'Orbitron',sans-serif;
-    }
-
-    .hero-content h1 span{
-      background:linear-gradient(to right,#8b5cf6,#06b6d4);
-      -webkit-background-clip:text;
-      -webkit-text-fill-color:transparent;
-    }
-
-    .hero-content p{
-      color:#cbd5e1;
-      font-size:18px;
-      line-height:1.8;
-      margin-bottom:35px;
-      max-width:650px;
-    }
-
-    .hero-buttons{
-      display:flex;
-      gap:20px;
-    }
-
-    .btn-primary{
-      padding:16px 35px;
-      border:none;
-      border-radius:35px;
-      background:linear-gradient(to right,#8b5cf6,#06b6d4);
-      color:white;
-      font-size:16px;
-      font-weight:600;
-      cursor:pointer;
-      transition:0.4s;
-    }
-
-    .btn-primary:hover{
-      transform:translateY(-5px);
-      box-shadow:0 0 25px #8b5cf6;
-    }
-
-    .btn-secondary{
-      padding:16px 35px;
-      border:2px solid #8b5cf6;
-      border-radius:35px;
-      background:transparent;
-      color:white;
-      font-size:16px;
-      font-weight:600;
-      cursor:pointer;
-      transition:0.4s;
-    }
-
-    .btn-secondary:hover{
-      background:#8b5cf6;
-      transform:translateY(-5px);
-    }
-
-    .hero-image{
-      flex:1;
-      position:relative;
-    }
-
-    .hero-image img{
-      width:100%;
-      border-radius:25px;
-      box-shadow:0 0 50px rgba(139,92,246,0.4);
-      animation:float 4s ease-in-out infinite;
-    }
-
-    @keyframes float{
-      0%{transform:translateY(0);}
-      50%{transform:translateY(-20px);}
-      100%{transform:translateY(0);}
-    }
-
-    /* SECTION TITLE */
-
-    .section-title{
-      text-align:center;
-      font-size:45px;
-      margin-bottom:60px;
-      font-family:'Orbitron',sans-serif;
-    }
-
-    .section-title span{
-      color:#8b5cf6;
-    }
-
-    /* TRENDING */
-
-    .trending{
-      padding:80px 8%;
-    }
-
-    .anime-grid{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-      gap:30px;
-    }
-
-    .anime-card{
-      background:rgba(255,255,255,0.05);
-      border:1px solid rgba(255,255,255,0.08);
-      border-radius:20px;
-      overflow:hidden;
-      backdrop-filter:blur(12px);
-      transition:0.5s;
-      cursor:pointer;
-    }
-
-    .anime-card:hover{
-      transform:translateY(-12px) scale(1.03);
-      box-shadow:0 0 30px rgba(139,92,246,0.5);
-    }
-
-    .anime-card img{
-      width:100%;
-      height:350px;
-      object-fit:cover;
-    }
-
-    .anime-info{
-      padding:20px;
-    }
-
-    .anime-info h3{
-      margin-bottom:10px;
-      font-size:22px;
-    }
-
-    .anime-info p{
-      color:#cbd5e1;
-      font-size:14px;
-      line-height:1.6;
-    }
-
-    /* FEATURES */
-
-    .features{
-      padding:80px 8%;
-    }
-
-    .feature-grid{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-      gap:30px;
-    }
-
-    .feature-box{
-      padding:40px 30px;
-      border-radius:25px;
-      background:rgba(255,255,255,0.04);
-      border:1px solid rgba(255,255,255,0.08);
-      text-align:center;
-      transition:0.4s;
-    }
-
-    .feature-box:hover{
-      transform:translateY(-10px);
-      background:rgba(139,92,246,0.1);
-    }
-
-    .feature-box h2{
-      font-size:50px;
-      margin-bottom:20px;
-    }
-
-    .feature-box h3{
-      margin-bottom:15px;
-      font-size:24px;
-    }
-
-    .feature-box p{
-      color:#cbd5e1;
-      line-height:1.7;
-    }
-
-    /* SUBSCRIBE */
-
-    .subscribe{
-      padding:100px 8%;
-      text-align:center;
-    }
-
-    .subscribe-box{
-      background:linear-gradient(135deg,#111827,#1e1b4b);
-      padding:70px 40px;
-      border-radius:30px;
-      border:1px solid rgba(255,255,255,0.08);
-    }
-
-    .subscribe-box h1{
-      font-size:55px;
-      margin-bottom:20px;
-      font-family:'Orbitron',sans-serif;
-    }
-
-    .subscribe-box p{
-      color:#cbd5e1;
-      margin-bottom:30px;
-      font-size:18px;
-    }
-
-    .subscribe-box input{
-      width:320px;
-      padding:18px;
-      border:none;
-      border-radius:30px;
-      outline:none;
-      margin-right:15px;
-      font-size:16px;
-    }
-
-    /* FOOTER */
-
-    footer{
-      padding:40px 8%;
-      text-align:center;
-      color:#94a3b8;
-      border-top:1px solid rgba(255,255,255,0.08);
-      margin-top:50px;
-    }
-
-    /* RESPONSIVE */
-
-    @media(max-width:1000px){
-
-      .hero{
-        flex-direction:column;
-        text-align:center;
-      }
-
-      .hero-content h1{
         font-size:55px;
-      }
-
-      .hero-buttons{
-        justify-content:center;
-      }
-
-      nav ul{
-        display:none;
-      }
-
-      .subscribe-box input{
-        width:100%;
-        margin-bottom:20px;
-      }
-
     }
 
-  </style>
+}
+
+</style>
+
 </head>
 
 <body>
 
-  <div class="glow1"></div>
-  <div class="glow2"></div>
+<div class="bg1"></div>
+<div class="bg2"></div>
 
-  <!-- NAVBAR -->
+<!-- NAVBAR -->
 
-  <nav>
-    <div class="logo">AniVerse</div>
+<nav>
 
-    <ul>
-      <li><a href="#">Home</a></li>
-      <li><a href="#">Trending</a></li>
-      <li><a href="#">Genres</a></li>
-      <li><a href="#">Movies</a></li>
-      <li><a href="#">Premium</a></li>
-    </ul>
+<div class="logo">KISHORKUMAR V</div>
 
-    <button class="nav-btn">Watch Now</button>
-  </nav>
+<ul>
+    <li><a href="#" onclick="showPage('about')">About</a></li>
+    <li><a href="#" onclick="showPage('skills')">Skills</a></li>
+    <li><a href="#" onclick="showPage('projects')">Projects</a></li>
+    <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+</ul>
 
-  <!-- HERO SECTION -->
+<button class="contact-btn"
+onclick="window.location.href='mailto:kishorkumar.vimalraj@gmail.com'">
+Hire Me
+</button>
 
-  <section class="hero">
+</nav>
 
-    <div class="hero-content">
-      <h1>Stream Your <span>Favorite Anime</span> Anytime</h1>
+<!-- ABOUT PAGE -->
 
-      <p>
-        Dive into a universe of action, fantasy, adventure, and emotion.
-        Watch the latest anime episodes in ultra HD with zero ads and unlimited streaming.
-      </p>
+<section id="about" class="page active">
 
-      <div class="hero-buttons">
-        <button class="btn-primary">Start Watching</button>
-        <button class="btn-secondary">Explore Anime</button>
-      </div>
-    </div>
+<!-- HERO -->
 
-    <div class="hero-image">
-      <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=1200&auto=format&fit=crop" alt="">
-    </div>
+<div class="hero">
 
-  </section>
+<div class="hero-content">
 
-  <!-- TRENDING -->
+<h3>Hello, I'm</h3>
 
-  <section class="trending">
+<h1>
+KISHORKUMAR V <br>
+<span>FullStack Developer</span>
+</h1>
 
-    <h1 class="section-title">Trending <span>Anime</span></h1>
+<p>
+Passionate developer focused on building scalable,
+responsive and visually modern web applications with
+clean architecture and engaging user experiences.
+</p>
 
-    <div class="anime-grid">
+<div class="hero-buttons">
 
-      <div class="anime-card">
-        <img src="https://images.unsplash.com/photo-1618331835717-801e976710b2?q=80&w=1000&auto=format&fit=crop" alt="">
-        <div class="anime-info">
-          <h3>Shadow Warrior</h3>
-          <p>Action • Fantasy • Adventure</p>
-        </div>
-      </div>
+<button class="primary-btn"
+onclick="window.open('https://www.linkedin.com/in/kishorkumar-v-418723326/','_blank')">
+LinkedIn
+</button>
 
-      <div class="anime-card">
-        <img src="https://images.unsplash.com/photo-1541560052-5e137f229371?q=80&w=1000&auto=format&fit=crop" alt="">
-        <div class="anime-info">
-          <h3>Neon Destiny</h3>
-          <p>Sci-Fi • Thriller • Drama</p>
-        </div>
-      </div>
+<button class="secondary-btn"
+onclick="window.open('https://leetcode.com/u/RWojChXKmG/','_blank')">
+LeetCode
+</button>
 
-      <div class="anime-card">
-        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1000&auto=format&fit=crop" alt="">
-        <div class="anime-info">
-          <h3>Dragon Flame</h3>
-          <p>Adventure • Shonen • Action</p>
-        </div>
-      </div>
+</div>
 
-      <div class="anime-card">
-        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1000&auto=format&fit=crop" alt="">
-        <div class="anime-info">
-          <h3>Cyber Blade</h3>
-          <p>Cyberpunk • Action • Mystery</p>
-        </div>
-      </div>
+</div>
 
-    </div>
+</div>
 
-  </section>
+<!-- ABOUT ME -->
 
-  <!-- FEATURES -->
+<h1 class="section-title">About <span>Me</span></h1>
 
-  <section class="features">
+<div class="grid">
 
-    <h1 class="section-title">Why Choose <span>AniVerse</span></h1>
+<div class="card">
 
-    <div class="feature-grid">
+<h2>Professional Summary</h2>
 
-      <div class="feature-box">
-        <h2>🎬</h2>
-        <h3>Ultra HD Streaming</h3>
-        <p>
-          Enjoy crystal-clear anime episodes with immersive visuals and smooth playback.
-        </p>
-      </div>
+<p>
+An organized and motivated individual, eager to utilize
+time management and organizational skills. Seeking
+opportunities to enhance and apply technical knowledge
+while contributing to projects and company growth.
+</p>
 
-      <div class="feature-box">
-        <h2>⚡</h2>
-        <h3>Zero Ads</h3>
-        <p>
-          Watch uninterrupted anime marathons without annoying advertisements.
-        </p>
-      </div>
+</div>
 
-      <div class="feature-box">
-        <h2>🌎</h2>
-        <h3>Global Access</h3>
-        <p>
-          Stream your favorite anime anywhere in the world on any device.
-        </p>
-      </div>
+<div class="card">
 
-    </div>
+<h2>Career Objective</h2>
 
-  </section>
+<p>
+To build impactful software products and continuously
+improve technical expertise while collaborating with
+innovative teams on scalable real-world solutions.
+</p>
 
-  <!-- SUBSCRIBE -->
+</div>
 
-  <section class="subscribe">
+</div>
 
-    <div class="subscribe-box">
+<!-- EDUCATION -->
 
-      <h1>Join The Anime Universe</h1>
+<h1 class="section-title" style="margin-top:100px;">
+My <span>Education</span>
+</h1>
 
-      <p>
-        Get early access to new episodes, exclusive anime releases, and premium content.
-      </p>
+<div class="grid">
 
-      <input type="email" placeholder="Enter your email">
+<div class="card">
 
-      <button class="btn-primary">Get Started</button>
+<h2>B.E Computer Science and Engineering</h2>
 
-    </div>
+<p>
+Coimbatore Institute of Technology <br><br>
 
-  </section>
+CGPA: 8.50 <br><br>
 
-  <!-- FOOTER -->
+08/2024 – Present <br><br>
 
-  <footer>
-    © 2026 AniVerse. All Rights Reserved.
-  </footer>
+Coimbatore, India
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>High Schooling</h2>
+
+<p>
+SRV Boys Higher Secondary School <br><br>
+
+PERCENTAGE: 95.6 <br><br>
+
+03/2024 <br><br>
+
+Namakkal, India
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills" class="page">
+
+<h1 class="section-title">Technical <span>Skills</span></h1>
+
+<div class="grid">
+
+<div class="card">
+
+<h2>Languages</h2>
+
+<p>
+Python <br><br>
+Java <br><br>
+C
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>Frontend</h2>
+
+<p>
+Flutter <br><br>
+Responsive Design <br><br>
+UI/UX Fundamentals
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>Cloud</h2>
+
+<p>
+Azure <br><br>
+Cloud Basics
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>Backend</h2>
+
+<p>
+CUDA <br><br>
+Firestore <br><br>
+FastAPI
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>Database</h2>
+
+<p>
+MYSQL <br><br>
+Database Management
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects" class="page">
+
+<h1 class="section-title">Featured <span>Projects</span></h1>
+
+<div class="grid">
+
+<div class="card project-card">
+
+<img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?q=80&w=1200&auto=format&fit=crop">
+
+<h2>AI Assistant For Farmers</h2>
+
+<p>
+Flutter, PostgreSQL, LangChain,
+HuggingFace, Flask <br><br>
+
+Developed a farmer assistance application integrating
+query resolution, weather APIs and crop recommendation
+features using a Python-based backend.
+</p>
+
+<button class="project-btn"
+onclick="window.open('https://github.com','_blank')">
+View Project
+</button>
+
+</div>
+
+<div class="card project-card">
+
+<img src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?q=80&w=1200&auto=format&fit=crop">
+
+<h2>App For GH</h2>
+
+<p>
+Flutter, Firestore, Firebase <br><br>
+
+Designed and implemented an application that enables
+hospital staff to digitalize patient admission records
+and generate summarized monthly reports efficiently.
+</p>
+
+<button class="project-btn"
+onclick="window.open('https://github.com','_blank')">
+View Project
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="page">
+
+<h1 class="section-title">Contact <span>Me</span></h1>
+
+<div class="contact-box">
+
+<form action="mailto:kishorkumar.vimalraj@gmail.com" method="post" enctype="text/plain">
+
+<input type="text" placeholder="Your Name" name="name" required>
+
+<input type="email" placeholder="Your Email" name="email" required>
+
+<textarea placeholder="Your Message" name="message" required></textarea>
+
+<button class="submit-btn" type="submit">
+Send Message
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+© 2026 KISHORKUMAR V. All Rights Reserved.
+
+</footer>
+
+<script>
+
+function showPage(pageId){
+
+    let pages = document.querySelectorAll('.page');
+
+    pages.forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+
+    window.scrollTo(0,0);
+}
+
+</script>
 
 </body>
+
 </html>
