@@ -358,7 +358,7 @@ footer{
 </ul>
 
 <button class="contact-btn"
-onclick="window.location.href='mailto:kishorkumar.vimalraj@gmail.com'">
+onclick="showContactInfo()">
 Hire Me
 </button>
 
@@ -378,7 +378,7 @@ Hire Me
 
 <h1>
 KISHORKUMAR V <br>
-<span>FullStack Developer</span>
+<span>Frontend Developer</span>
 </h1>
 
 <p>
@@ -654,6 +654,15 @@ function showPage(pageId){
     document.getElementById(pageId).classList.add('active');
 
     window.scrollTo(0,0);
+}
+
+function showContactInfo(){
+
+    alert(
+        "Contact Information\n\n" +
+        "Phone: 7010098639\n" +
+        "Email: kishorkumar.vimalraj@gmail.com"
+    );
 }
 
 </script>
